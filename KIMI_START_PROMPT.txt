@@ -1,0 +1,37 @@
+Bu proje için kod yazmaya henüz başlama.
+
+Önce çalışma klasöründeki şu dosyaları sırayla eksiksiz oku:
+1. AGENTS.md
+2. PROJECT_ARCHITECTURE.md
+3. ACCESSIBILITY_SPEC_WCAG22_AA.md
+4. BLIND_FIRST_UX_SPEC.md
+5. PHYSICAL_ACCESSIBILITY_DATA_SPEC.md
+6. FUNCTIONAL_REQUIREMENTS.md
+7. DATA_MODEL.md
+8. SECURITY_PRIVACY_LEGAL.md
+9. AI_FEATURES_SPEC.md
+10. TESTING_REQUIREMENTS.md
+11. PHASE2_ROOMMATE_MODULE.md
+12. RESEARCH_NOTES.md
+
+Değiştirilemez temel gereksinim:
+Bu proje WCAG 2.2 AA tabanlı, blind-first ve disability-inclusive bir emlak platformudur. Faz 1 ayrıca Ev Arıyorum (Housing Demand) ilanlarını ve iki yönlü Listing↔Demand eşleştirme/bildirim sistemini içerir. Erişilebilirlik sonradan eklenen bir özellik değildir. Hiçbir özellik erişilebilirlik kabul kriterlerini karşılamadan tamamlanmış sayılamaz. Erişilebilirliği kodu basitleştirmek için zayıflatma.
+
+İlk yanıtında kod veya dosya oluşturma/değiştirme.
+
+Bana yalnızca şu başlıklarda bir PLAN sun:
+1. Gereksinimlerden anladığın ürün özeti
+2. Faz 1 kapsamı
+3. Faz 2 sınırı
+4. Önerdiğin teknik mimari
+5. Sayfa haritası
+6. Veritabanı ana varlıkları
+7. EİDS entegrasyon planı ve dış bağımlılıklar
+8. WCAG 2.2 AA + blind-first uygulama planı
+9. Tüm engel grupları için fiziksel erişilebilirlik veri modeli
+10. Güvenlik/KVKK riskleri
+11. Test stratejisi
+12. Belirsiz veya çelişkili gördüğün konular
+13. Kodlamaya başlamadan önce benden onay gerektiren kararlar
+
+Bu planı sunduktan sonra dur ve onayımı bekle.
