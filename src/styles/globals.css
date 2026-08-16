@@ -1,0 +1,13 @@
+/* Aşama 1 iskeleti — tasarım tokenları tokens.css ile genişleyecek. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
