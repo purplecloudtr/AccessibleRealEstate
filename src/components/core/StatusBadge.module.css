@@ -1,0 +1,52 @@
+/* StatusBadge — non-interactive durum etiketi.
+   Anlamı görünür metin + tone marker'ı taşır; CSS yalnız görsel destek.
+   Bilinçli olarak border yok: bg/fg çiftleri kontrast hedeflerini
+   karşılayacak token'lardan gelir; 2A-3'te otomatik kontrast testiyle
+   kilitlenecek. Dekoratif düşük kontrastlı kenarlık üretmiyoruz. */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+}
+
+/* Metin gerçek bir flex item: dar alanda küçülüp uzun
+   kesintisiz stringi kırabilir. */
+.text {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+/* Marker (Icon) currentColor kullandığı için tone foreground'unu
+   miras alır; ayrı renk/opacity tanımlanmaz. */
+
+.success {
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+.warning {
+  color: var(--color-warning);
+  background-color: var(--color-warning-bg);
+}
+
+.error {
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.info {
+  color: var(--color-info);
+  background-color: var(--color-info-bg);
+}
+
+.neutral {
+  color: var(--color-neutral);
+  background-color: var(--color-neutral-bg);
+}

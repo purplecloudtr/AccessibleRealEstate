@@ -1,0 +1,48 @@
+/* DisclosureSection — native <details>/<summary> sarmalayıcısı.
+   Native disclosure marker korunur: summary'nin display/list-style
+   davranışına ve ::marker'a bilinçli olarak dokunulmaz.
+   Global :focus-visible aynen çalışır; outline kuralları burada yok. */
+
+.details {
+  max-inline-size: 100%;
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+/* Native marker'ın korunması için display/list-style ezilmez. */
+.summary {
+  min-block-size: var(--target-min);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-fg);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-normal);
+  cursor: pointer;
+  overflow-wrap: break-word;
+  /* Hover zemini üst köşelerde kutu radius'unu takip eder;
+     1px border'ın iç kenarına oturur. */
+  border-start-start-radius: calc(var(--radius-lg) - 1px);
+  border-start-end-radius: calc(var(--radius-lg) - 1px);
+}
+
+/* Kapalıyken summary kutunun tek görünen çocuğu: alt köşeler de
+   yuvarlanır. Açıkken alt kenar content ile birleşir, yuvarlanmaz. */
+.details:not([open]) .summary {
+  border-end-start-radius: calc(var(--radius-lg) - 1px);
+  border-end-end-radius: calc(var(--radius-lg) - 1px);
+}
+
+.summary:hover {
+  background-color: var(--color-surface);
+}
+
+/* Kapalıyken içerik tarayıcı tarafından gizlenir; çizgi yalnız
+   açık durumda görünür. */
+.content {
+  padding: var(--space-4);
+  color: var(--color-fg);
+  overflow-wrap: break-word;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
