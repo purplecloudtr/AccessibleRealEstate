@@ -1,0 +1,98 @@
+/* Button — tüm değerler semantic token'lardan.
+   Global :focus-visible sistemi aynen korunur (outline kaldırılmaz). */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  max-inline-size: 100%;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-normal);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+
+/* ---------- Size ---------- */
+
+.md {
+  min-block-size: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-base);
+}
+
+.lg {
+  min-block-size: 3rem;
+  padding: var(--space-2) var(--space-6);
+  font-size: var(--text-lg);
+}
+
+/* ---------- Primary ---------- */
+
+.primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+  border-color: var(--color-primary);
+}
+
+.primary:not(:disabled):hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* ---------- Secondary ---------- */
+
+.secondary {
+  background-color: var(--color-surface-raised);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.secondary:not(:disabled):hover {
+  background-color: var(--color-surface);
+}
+
+/* ---------- Danger ---------- */
+
+.danger {
+  background-color: var(--color-error);
+  color: var(--color-primary-fg);
+  border-color: var(--color-error);
+}
+
+.danger:not(:disabled):hover {
+  background-color: var(--color-error-hover);
+  border-color: var(--color-error-hover);
+}
+
+/* ---------- Ghost ---------- */
+/* 2px border alanı korunur (layout shift yok), normalde görünmez. */
+
+.ghost {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: transparent;
+}
+
+.ghost:not(:disabled):hover {
+  background-color: var(--color-surface);
+}
+
+/* ---------- Disabled ---------- */
+/* Blanket opacity yok; metin kontrastı korunur. */
+
+.button:disabled {
+  cursor: not-allowed;
+  background-color: var(--color-surface);
+  color: var(--color-fg-muted);
+  border-color: var(--color-border-strong);
+}

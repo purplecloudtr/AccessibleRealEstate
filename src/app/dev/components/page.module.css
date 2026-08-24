@@ -1,0 +1,98 @@
+/* /dev/components vitrin layout/presentation CSS'i.
+   Yalnız showcase class'ları; core bileşen stillerini override etmez,
+   element selector kullanmaz, yeni global kural üretmez. */
+
+.page {
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  padding-block: var(--space-10) var(--space-16);
+  color: var(--color-fg);
+}
+
+.heading {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  overflow-wrap: break-word;
+}
+
+.intro {
+  margin-block-start: var(--space-3);
+  max-inline-size: var(--measure);
+  color: var(--color-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  overflow-wrap: break-word;
+}
+
+.section {
+  margin-block-start: var(--space-10);
+}
+
+.sectionHeading {
+  color: var(--color-fg);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: break-word;
+}
+
+/* 320px güvenli: min(100%, 20rem) dar viewport'ta taşma üretmez. */
+.contextGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+}
+
+.panel,
+.panelSurface {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.panel {
+  background-color: var(--color-bg);
+}
+
+.panelSurface {
+  background-color: var(--color-surface);
+}
+
+.contextLabel {
+  display: block;
+  margin-block-end: var(--space-3);
+  color: var(--color-fg-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  overflow-wrap: break-word;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.iconExample {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iconLabel {
+  color: var(--color-fg-muted);
+  font-size: var(--text-sm);
+}

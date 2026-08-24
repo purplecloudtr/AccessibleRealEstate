@@ -1,0 +1,39 @@
+/* SkipLink — odaklanana kadar clip deseniyle görsel olarak gizli;
+   accessibility tree'de kalır. display:none / visibility:hidden /
+   aria-hidden hiçbir durumda kullanılmaz. */
+
+.skipLink {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* Focus'ta gizleme özelliklerinin tamamı açıkça geri alınır.
+   Global :focus-visible (3px outline + 2px offset) buna eklenir. */
+.skipLink:focus-visible {
+  position: fixed;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: var(--z-skiplink);
+  width: auto;
+  height: auto;
+  min-block-size: var(--target-min);
+  margin: 0;
+  padding: 0 var(--space-5);
+  overflow: visible;
+  white-space: normal;
+  clip-path: none;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-surface-raised);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  font-weight: var(--weight-semibold);
+}

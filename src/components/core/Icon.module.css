@@ -1,0 +1,29 @@
+/* Icon — stroke tabanlı görsel model.
+   globals.css'teki svg { display: block } kuralı metin-içi kullanımı
+   bozmasın diye display açıkça inline-block olarak tanımlanır. */
+
+.icon {
+  display: inline-block;
+  vertical-align: text-bottom;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sm {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.md {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+
+.lg {
+  inline-size: 1.5em;
+  block-size: 1.5em;
+}

@@ -1,0 +1,105 @@
+@import './tokens.css';
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ---------- Base ---------- */
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Reflow koruması: inherit edilir, tüm metni kaplar;
+     yalnız taşma durumunda ve gereken noktada kırar. */
+  overflow-wrap: break-word;
+}
+
+/* ---------- Linkler ---------- */
+/* Renk tek ayırt edici değil: her zaman underline. */
+
+a {
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Focus ---------- */
+/* 3px solid outline + 2px offset. Outline bilinçli seçildi:
+   forced-colors modunda box-shadow kaybolur, outline görünür kalır. */
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ---------- Selection ---------- */
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+}
+
+/* ---------- Reduced motion ----------
+   Global !important süpürmesi yerine token override.
+   Bileşen CSS'i süreleri yalnız --motion-* token'larından alır;
+   tercih reduce olduğunda hareket tek noktadan bastırılır. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0.01ms;
+    --motion-base: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Yardımcılar ---------- */
+
+/* Screen reader'a görünür, görselde gizli */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
